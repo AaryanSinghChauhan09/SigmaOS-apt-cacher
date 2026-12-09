@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-apt-cacher"
+tier = 2
+stability = "implemented"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "apt-cacher(8)-compatible configuration model"
+upstream = []
+
+[contract]
+provides = ["component"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "8 unit tests; cargo test green"
+next_milestone = "HTTP caching engine, offline mode, import/export commands"
