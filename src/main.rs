@@ -7,7 +7,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use sigmaos_apt_cacher::{acl_match, remap_path, AptCacherConf};
+use sigmaos_apt_cacher::{acl_match, remap_path, AptCacherConf, CacheStore, DEFAULT_CACHE_DIR};
 
 const USAGE: &str = "usage: apt-cacher [options] <command> [args]\n\
 \x20  check                  validate and summarize the config\n\
@@ -15,15 +15,20 @@ const USAGE: &str = "usage: apt-cacher [options] <command> [args]\n\
 \x20  list KEY               print a list value, one item per line\n\
 \x20  acl HOST [PORT]        test allowed_hosts ACL\n\
 \x20  remap PATH             compute the remapped cache path\n\
+\x20  cache-get REL_PATH     check/read a cached artifact from cache_dir\n\
+\x20  import SRC_DIR         import package/index files into cache_dir\n\
+\x20  export DST_DIR         export cached files to DST_DIR\n\
 \x20  dump                   print canonical config\n\
 \x20options:\n\
 \x20      --conf=FILE        config file (default /etc/apt/apt-cacher.conf)\n\
+\x20      --offline          force offline mode (cache reads only)\n\
 \x20  -h, --help             this help\n";
 
 const DEFAULT_CONF: &str = "/etc/apt/apt-cacher.conf";
 
 fn main() -> ExitCode {
     let mut conf_file = PathBuf::from(DEFAULT_CONF);
+    let mut force_offline = false;
     let mut positional: Vec<String> = Vec::new();
 
     for arg in env::args().skip(1) {
@@ -32,6 +37,8 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         } else if let Some(v) = arg.strip_prefix("--conf=") {
             conf_file = PathBuf::from(v);
+        } else if arg == "--offline" {
+            force_offline = true;
         } else if arg.starts_with('-') {
             eprintln!("apt-cacher: unknown option {arg}");
             eprint!("{USAGE}");
@@ -132,6 +139,76 @@ fn main() -> ExitCode {
                 }
                 None => {
                     eprintln!("apt-cacher: remap_base not configured");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "cache-get" => {
+            let Some(rel) = rest.first() else {
+                eprintln!("apt-cacher: cache-get requires a relative path");
+                return ExitCode::from(2);
+            };
+            let cache_dir = PathBuf::from(
+                conf.get_str("cache_dir")
+                    .unwrap_or_else(|| DEFAULT_CACHE_DIR.to_string()),
+            );
+            let offline = force_offline || conf.get_bool("offline_mode", false);
+            let store = CacheStore::new(cache_dir, offline);
+            match store.lookup(rel) {
+                Ok(Some(bytes)) => {
+                    println!("hit: {} ({} bytes)", rel, bytes.len());
+                    ExitCode::SUCCESS
+                }
+                Ok(None) => {
+                    eprintln!("miss: {rel}");
+                    ExitCode::FAILURE
+                }
+                Err(e) => {
+                    eprintln!("apt-cacher: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "import" => {
+            let Some(src) = rest.first() else {
+                eprintln!("apt-cacher: import requires a source directory");
+                return ExitCode::from(2);
+            };
+            let cache_dir = PathBuf::from(
+                conf.get_str("cache_dir")
+                    .unwrap_or_else(|| DEFAULT_CACHE_DIR.to_string()),
+            );
+            let offline = force_offline || conf.get_bool("offline_mode", false);
+            let store = CacheStore::new(cache_dir, offline);
+            match store.import_dir(PathBuf::from(src).as_path()) {
+                Ok(n) => {
+                    println!("imported {n} file(s)");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("apt-cacher: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "export" => {
+            let Some(dst) = rest.first() else {
+                eprintln!("apt-cacher: export requires a destination directory");
+                return ExitCode::from(2);
+            };
+            let cache_dir = PathBuf::from(
+                conf.get_str("cache_dir")
+                    .unwrap_or_else(|| DEFAULT_CACHE_DIR.to_string()),
+            );
+            let offline = force_offline || conf.get_bool("offline_mode", false);
+            let store = CacheStore::new(cache_dir, offline);
+            match store.export_dir(PathBuf::from(dst).as_path()) {
+                Ok(n) => {
+                    println!("exported {n} file(s)");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("apt-cacher: {e}");
                     ExitCode::FAILURE
                 }
             }

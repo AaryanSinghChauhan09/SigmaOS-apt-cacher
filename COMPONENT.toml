@@ -13,5 +13,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "8 unit tests; cargo test green"
-next_milestone = "HTTP caching engine, offline mode, import/export commands"
+test_evidence = "9 unit tests + 3 AAA CLI integration tests (CacheStore, offline mode, import/export, path-traversal guard); cargo test, fmt, clippy -D warnings green"
+next_milestone = "HTTP/1.1 proxy listener bridging CacheStore to apt clients"
