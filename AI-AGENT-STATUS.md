@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~721 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** feat(apt-cacher): add CacheStore, offline mode, import/export commands, and AAA CLI tests (2026-12-10)
+- **Last commit:** docs: add current working and connection status (2026-12-12)
 - **Working tree:** clean
 
 ## Connection status
