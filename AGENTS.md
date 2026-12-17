@@ -29,3 +29,7 @@ cargo fmt --check
   (`remap_base` + `remap_base_slug` cache-path computation).
 - CLI: `check`, `get`, `list`, `acl HOST [PORT]`, `remap PATH`, `dump`;
   `--conf FILE` override (default `/etc/apt/apt-cacher.conf`).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-apt-cacher-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
