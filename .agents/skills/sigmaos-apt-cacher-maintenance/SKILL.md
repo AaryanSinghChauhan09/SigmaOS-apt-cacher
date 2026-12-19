@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apt-cacher-maintenance
-description: Maintain SigmaOS-apt-cacher (system): apt-cacher(8)-compatible configuration model
+description: "Maintain SigmaOS-apt-cacher (system): apt-cacher(8)-compatible configuration model"
 ---
 
 # SigmaOS-apt-cacher Maintenance & Parity Skill
