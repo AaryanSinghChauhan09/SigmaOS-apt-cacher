@@ -8,7 +8,7 @@ description = "apt-cacher(8)-compatible configuration model"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["apt-cacher", "sigmaos-apt-cacher"]
 depends_on = []
 
 [maturity]
