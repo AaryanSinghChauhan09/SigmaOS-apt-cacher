@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `apt-cacher`, `sigmaos-apt-cacher`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
