@@ -50,3 +50,16 @@ systems:
 
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** HTTP/1.1 proxy listener bridging CacheStore to apt clients
+- **Test evidence:** 9 unit tests + 3 AAA CLI integration tests (CacheStore, offline mode, import/export, path-traversal guard); cargo test, fmt, clippy -D warnings green; tests/build-deb.sh PASS
+- Declared next milestone: HTTP/1.1 proxy listener bridging CacheStore to apt clients
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
