@@ -4,7 +4,7 @@ apt-cacher(8)-compatible configuration model
 
 ## Overview
 
-`SigmaOS-apt-cacher` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-apt-cacher` — apt-cacher(8)-compatible configuration model. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
