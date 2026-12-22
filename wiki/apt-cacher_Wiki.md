@@ -6,7 +6,7 @@ apt-cacher(8)-compatible configuration model
 
 SigmaOS-apt-cacher is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `apt-cacher`, `sigmaos-apt-cacher`
 
 **Depends on:** (none)
 
