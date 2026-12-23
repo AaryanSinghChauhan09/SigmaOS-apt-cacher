@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-apt-cacher"
 tier = 2
-stability = "implemented"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "apt-cacher(8)-compatible configuration model"
