@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [apt-cacher_Wiki](apt-cacher_Wiki.md) — SigmaOS-apt-cacher Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-apt-cacher — Development Plan
 
 ## Fleet
 
